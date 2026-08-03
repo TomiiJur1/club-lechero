@@ -1,9 +1,18 @@
-import { CreditCard, Building, HeartHandshake } from 'lucide-react';
+import { useState } from 'react';
+import { CreditCard, Building, HeartHandshake, X, AlertTriangle } from 'lucide-react';
 
 // Enlace de suscripción creado en el panel de Mercado Pago. Reemplazar con el enlace de producción real de la ONG.
-const MERCADO_PAGO_SUBSCRIBE_URL = "https://www.mercadopago.com.ar/subscriptions/checkout?preapproval_plan_id=your-plan-id";
+const MERCADO_PAGO_SUBSCRIBE_URL = "https://mpago.la/32Wc8cE";
 
 const Collaborate = () => {
+  const [showMpAlert, setShowMpAlert] = useState(false);
+
+  const handleMpClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (MERCADO_PAGO_SUBSCRIBE_URL.includes("your-plan-id")) {
+      e.preventDefault();
+      setShowMpAlert(true);
+    }
+  };
 
   return (
     <section id="sumate" className="py-24 bg-gray-50/50">
@@ -41,6 +50,7 @@ const Collaborate = () => {
               </p>
               <a 
                 href={MERCADO_PAGO_SUBSCRIBE_URL}
+                onClick={handleMpClick}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full bg-white text-primary text-center font-bold py-3 px-4 rounded-xl hover:bg-gray-50 transition-all shadow-sm"
@@ -118,6 +128,38 @@ const Collaborate = () => {
           </div>
         </div>
       </div>
+
+      {showMpAlert && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-fade-in">
+          <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl relative border border-gray-100 animate-in scale-in duration-200">
+            <button 
+              onClick={() => setShowMpAlert(false)}
+              className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 transition-colors focus:outline-none"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <div className="flex flex-col items-center text-center">
+              <div className="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-500 mb-6">
+                <AlertTriangle className="w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Enlace en modo Demostración</h3>
+              <p className="text-gray-600 text-sm leading-relaxed mb-6 font-normal">
+                Para que las suscripciones funcionen, debés ingresar a tu panel de **Mercado Pago**, crear un plan de suscripción de **$5.000 mensual** y reemplazar el enlace placeholder en el archivo:
+                <br />
+                <code className="block mt-3 p-2 bg-gray-50 rounded-lg text-primary text-xs font-mono break-all select-all">
+                  src/components/Collaborate.tsx (línea 5)
+                </code>
+              </p>
+              <button 
+                onClick={() => setShowMpAlert(false)}
+                className="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-xl transition-colors shadow-md"
+              >
+                Entendido
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
