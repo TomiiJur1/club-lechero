@@ -1,5 +1,8 @@
 import { CreditCard, Building, HeartHandshake } from 'lucide-react';
 
+// Enlace de suscripción creado en el panel de Mercado Pago. Reemplazar con el enlace de producción real de la ONG.
+const MERCADO_PAGO_SUBSCRIBE_URL = "https://www.mercadopago.com.ar/subscriptions/checkout?preapproval_plan_id=your-plan-id";
+
 const Collaborate = () => {
 
   return (
@@ -36,9 +39,14 @@ const Collaborate = () => {
               <p className="text-white/90 text-sm mb-4">
                 Podés adherir tu tarjeta de crédito o débito a través de Mercado Pago de forma 100% segura.
               </p>
-              <button className="w-full bg-white text-primary font-bold py-3 px-4 rounded-xl hover:bg-gray-50 transition-colors shadow-sm">
+              <a 
+                href={MERCADO_PAGO_SUBSCRIBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full bg-white text-primary text-center font-bold py-3 px-4 rounded-xl hover:bg-gray-50 transition-all shadow-sm"
+              >
                 Suscribirme por Mercado Pago
-              </button>
+              </a>
             </div>
 
             <div className="bg-blue-50 border border-blue-100 p-6 rounded-2xl">
