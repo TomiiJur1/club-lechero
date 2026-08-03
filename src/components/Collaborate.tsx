@@ -1,15 +1,6 @@
-import { useState } from 'react';
 import { CreditCard, Building, HeartHandshake } from 'lucide-react';
 
 const Collaborate = () => {
-  const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
-  const [isCustom, setIsCustom] = useState(false);
-
-  const amounts = [
-    { value: 2000, label: '$2.000' },
-    { value: 5000, label: '$5.000' },
-    { value: 10000, label: '$10.000' },
-  ];
 
   return (
     <section id="sumate" className="py-24 bg-gray-50/50">
@@ -29,30 +20,12 @@ const Collaborate = () => {
               Opciones de colaboración
             </h3>
             
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              {amounts.map((amount) => (
-                <button
-                  key={amount.value}
-                  onClick={() => { setSelectedAmount(amount.value); setIsCustom(false); }}
-                  className={`py-3 px-4 rounded-xl text-lg font-medium transition-all duration-200 border-2 ${
-                    selectedAmount === amount.value && !isCustom
-                      ? 'border-primary bg-primary/5 text-primary'
-                      : 'border-gray-100 text-gray-600 hover:border-primary/30 hover:bg-gray-50'
-                  }`}
-                >
-                  {amount.label} / mes
-                </button>
-              ))}
-              <button
-                onClick={() => { setSelectedAmount(null); setIsCustom(true); }}
-                className={`py-3 px-4 rounded-xl text-lg font-medium transition-all duration-200 border-2 ${
-                  isCustom
-                    ? 'border-primary bg-primary/5 text-primary'
-                    : 'border-gray-100 text-gray-600 hover:border-primary/30 hover:bg-gray-50'
-                }`}
-              >
-                Otro monto
-              </button>
+            <div className="mb-6">
+              <div className="py-4 px-6 rounded-2xl text-center border-2 border-primary bg-primary/5 text-primary">
+                <span className="block text-xs font-semibold uppercase tracking-wider text-primary/70 mb-1">Cuota Mensual Única</span>
+                <span className="text-3xl font-extrabold">$5.000</span>
+                <span className="text-sm font-medium text-primary/80"> / mes</span>
+              </div>
             </div>
 
             <div className="bg-gradient-to-r from-primary to-primary-light p-6 rounded-2xl text-white mb-8">
@@ -74,10 +47,11 @@ const Collaborate = () => {
                 Transferencia Bancaria
               </h4>
               <div className="space-y-2 text-sm text-gray-700">
-                <p><span className="font-medium">Alias:</span> CLUB.LECHERO.ONG</p>
-                <p><span className="font-medium">CBU:</span> 0000003100000000000000</p>
-                <p><span className="font-medium">Titular:</span> Asociación Civil Club Lechero</p>
-                <p><span className="font-medium">CUIT:</span> 30-71234567-8</p>
+                <p><span className="font-medium">Alias:</span> clublechero.as</p>
+                <p><span className="font-medium">Banco:</span> Banco de la Nación Argentina</p>
+                <p><span className="font-medium">Titular:</span> Club Lechero San Rafael - Asociación Civil</p>
+                <p><span className="font-medium">CUIT:</span> 30-71613910-3</p>
+                <p><span className="font-medium">CBU:</span> 0110485540048535150612</p>
               </div>
             </div>
           </div>

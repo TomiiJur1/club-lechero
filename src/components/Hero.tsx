@@ -3,6 +3,19 @@ import { Heart } from 'lucide-react';
 const Hero = () => {
   return (
     <section id="inicio" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+      {/* Background Image with Fallback & Overlay */}
+      <div className="absolute inset-0 -z-20 overflow-hidden">
+        <img 
+          src="/images/hero-bg.jpg" 
+          alt="Fondo Hero" 
+          className="w-full h-full object-cover object-center"
+          onError={(e) => {
+            (e.target as HTMLElement).style.display = 'none';
+          }}
+        />
+        <div className="absolute inset-0 bg-white/85"></div>
+      </div>
+
       {/* Background decoration */}
       <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-primary-light/10 to-white -z-10"></div>
       
@@ -29,7 +42,7 @@ const Hero = () => {
             Llevamos nutrición y apoyo a merenderos para asegurar que los niños de bajos recursos tengan la energía necesaria para crecer, jugar y aprender.
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
             <a 
               href="#sumate" 
               className="w-full sm:w-auto px-8 py-4 text-lg font-semibold rounded-full text-white bg-primary hover:bg-primary-dark shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1"
@@ -40,7 +53,7 @@ const Hero = () => {
               href="#impacto" 
               className="w-full sm:w-auto px-8 py-4 text-lg font-semibold rounded-full text-gray-700 bg-white border border-gray-200 hover:border-primary/50 hover:bg-gray-50 transition-all"
             >
-              Conocer más
+              Nuestras Actividades
             </a>
           </div>
         </div>
