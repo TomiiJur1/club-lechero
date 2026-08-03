@@ -1,4 +1,3 @@
-import { Truck, Home, ShieldCheck } from 'lucide-react';
 
 const Impact = () => {
   const activities = [
