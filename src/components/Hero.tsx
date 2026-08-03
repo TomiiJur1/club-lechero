@@ -32,9 +32,9 @@ const Hero = () => {
           </div>
           
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 tracking-tight leading-tight mb-8">
-            Cada vaso de leche <br className="hidden md:block" />
+            Cada litro de leche, cada alimento <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">
-              es un paso hacia el futuro
+              y cada ayuda llegan a quienes más lo necesitan 💙
             </span>
           </h1>
           

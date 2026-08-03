@@ -52,7 +52,7 @@ const Collaborate = () => {
                 <p><span className="font-medium">Titular:</span> Club Lechero San Rafael - Asociación Civil</p>
                 <p><span className="font-medium">CUIT:</span> 30-71613910-3</p>
                 <p><span className="font-medium">CBU:</span> 0110485540048535150612</p>
-              </div>
+                </div>
             </div>
           </div>
 
