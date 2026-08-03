@@ -31,7 +31,7 @@ const Hero = () => {
             <span>Alimentando esperanzas y sonrisas</span>
           </div>
           
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 tracking-tight leading-tight mb-8">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight leading-tight mb-8">
             Cada litro de leche, cada alimento <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">
               y cada ayuda llegan a quienes más lo necesitan 💙
