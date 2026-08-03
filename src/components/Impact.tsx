@@ -4,22 +4,22 @@ const Impact = () => {
     {
       title: 'Colecta de Leche y Alimentos',
       description: 'Realizamos campañas continuas para reunir leche y alimentos no perecederos, asegurando que los merenderos tengan lo esencial para la merienda.',
-      image: '/images/actividad1.jpg',
+      image: '/images/food_collection_1785784673693.png',
     },
     {
       title: 'Donación de Ropa y Calzado',
       description: 'Juntamos prendas y abrigo en buen estado para proteger del frío a cientos de niños y familias en situación de vulnerabilidad.',
-      image: '/images/actividad2.jpg',
+      image: '/images/clothes_donation_1785784754919.png',
     },
     {
       title: 'Kits y Útiles Escolares',
       description: 'Armamos mochilas y kits escolares para que los chicos puedan asistir a clases con todas las herramientas necesarias para aprender.',
-      image: '/images/actividad3.jpg',
+      image: '/images/school_supplies_1785784802504.png',
     },
     {
       title: 'Apoyo a Comedores y Hogares',
       description: 'Visitamos de forma regular merenderos, hogares y comedores de San Rafael, brindando recursos y acompañamiento constante.',
-      image: '/images/actividad4.jpg',
+      image: '/images/community_support_1785784904888.png',
     }
   ];
 
