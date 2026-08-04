@@ -13,7 +13,7 @@ const Header = () => {
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => window.scrollTo(0,0)}>
             <img src="/images/logo.png" alt="Logo Club Lechero" className="h-10 w-10 rounded-full object-cover shadow-sm border border-white/20" />
-            <span className="ml-3 text-2xl font-bold text-white tracking-tight">Club Lechero</span>
+            <img src="/images/Club_transparent.png" alt="Club Lechero" className="ml-3 h-7 sm:h-8 md:h-9 w-auto object-contain" />
           </div>
 
           <nav className="hidden md:flex space-x-8 items-center">
