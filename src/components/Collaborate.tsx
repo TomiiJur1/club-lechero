@@ -77,45 +77,56 @@ const Collaborate = () => {
           {/* Form */}
           <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
             <h3 className="text-2xl font-bold text-gray-900 mb-6">Tus Datos</h3>
-            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+            <form 
+              className="space-y-5" 
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert("¡Gracias por postularte como socio! Nos pondremos en contacto a la brevedad.");
+                (e.target as HTMLFormElement).reset();
+              }}
+            >
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Nombre Completo</label>
+                <label htmlFor="fullname" className="block text-sm font-medium text-gray-700 mb-1">Nombre y Apellido</label>
                 <input
                   type="text"
-                  id="name"
+                  id="fullname"
+                  required
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white"
                   placeholder="Ej: Juan Pérez"
                 />
               </div>
-              
+
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <label htmlFor="dni" className="block text-sm font-medium text-gray-700 mb-1">DNI</label>
                 <input
-                  type="email"
-                  id="email"
+                  type="text"
+                  id="dni"
+                  required
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white"
-                  placeholder="juan@ejemplo.com"
+                  placeholder="Ej: 12.345.678"
                 />
               </div>
               
               <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">Teléfono / WhatsApp</label>
+                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">Número de teléfono</label>
                 <input
                   type="tel"
                   id="phone"
+                  required
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white"
-                  placeholder="+54 9 11 1234-5678"
+                  placeholder="Ej: 260 427-9601"
                 />
               </div>
               
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Avisanos sobre tu aporte (Opcional)</label>
-                <textarea
-                  id="message"
-                  rows={3}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white resize-none"
-                  placeholder="Dejanos un mensaje o avisanos si realizaste una transferencia..."
-                ></textarea>
+                <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-1">Domicilio</label>
+                <input
+                  type="text"
+                  id="address"
+                  required
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white"
+                  placeholder="Ej: Av. Mitre 123, San Rafael"
+                />
               </div>
 
               <button
