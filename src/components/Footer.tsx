@@ -8,7 +8,7 @@ const Footer = () => {
           
           <div>
             <div className="flex items-center mb-6">
-              <img src="/images/perfil.jpg" alt="Logo Club Lechero" className="h-10 w-10 rounded-full object-cover shadow-sm border border-white/20" />
+              <img src="/images/logo.png" alt="Logo Club Lechero" className="h-10 w-10 rounded-full object-cover shadow-sm border border-white/20" />
               <span className="ml-3 text-2xl font-bold text-white tracking-tight">Club Lechero</span>
             </div>
             <p className="text-white/80 mb-6 max-w-sm">
