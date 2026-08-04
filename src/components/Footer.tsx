@@ -8,8 +8,8 @@ const Footer = () => {
           
           <div>
             <div className="flex items-center mb-6">
-              <img src="/images/logo.png" alt="Logo Club Lechero" className="h-10 w-10 rounded-full object-cover shadow-sm border border-white/20" />
-              <span className="ml-3 text-2xl font-bold text-white tracking-tight">Club Lechero</span>
+              <img src="/images/logo_transparent.png" alt="Logo Club Lechero" className="h-9 sm:h-10 md:h-11 w-auto object-contain" />
+              <img src="/images/Club_transparent.png" alt="Club Lechero" className="ml-3 h-7 sm:h-8 md:h-9 w-auto object-contain" />
             </div>
             <p className="text-white/80 mb-6 max-w-sm">
               Llevando nutrición, amor y esperanza a los merenderos infantiles. Cada aporte hace la diferencia.

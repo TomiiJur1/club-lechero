@@ -12,7 +12,7 @@ const Header = () => {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => window.scrollTo(0,0)}>
-            <img src="/images/logo.png" alt="Logo Club Lechero" className="h-10 w-10 rounded-full object-cover shadow-sm border border-white/20" />
+            <img src="/images/logo_transparent.png" alt="Logo Club Lechero" className="h-9 sm:h-10 md:h-11 w-auto object-contain" />
             <img src="/images/Club_transparent.png" alt="Club Lechero" className="ml-3 h-7 sm:h-8 md:h-9 w-auto object-contain" />
           </div>
 
