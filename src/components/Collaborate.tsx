@@ -6,12 +6,47 @@ const MERCADO_PAGO_SUBSCRIBE_URL = "https://mpago.la/32Wc8cE";
 
 const Collaborate = () => {
   const [showMpAlert, setShowMpAlert] = useState(false);
+  const [fullname, setFullname] = useState('');
+  const [dni, setDni] = useState('');
+  const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
+  const [confirmPayment, setConfirmPayment] = useState(false);
 
   const handleMpClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (MERCADO_PAGO_SUBSCRIBE_URL.includes("your-plan-id")) {
       e.preventDefault();
       setShowMpAlert(true);
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!confirmPayment) {
+      alert("Por favor, confirma que ya realizaste la transferencia o suscripción antes de continuar.");
+      return;
+    }
+
+    const message = `¡Hola! Quiero registrarme como Socio del Club Lechero. Ya realicé la transferencia/suscripción de $5.000 y adjunto aquí el comprobante.
+
+Mis datos son:
+- *Nombre y Apellido:* ${fullname}
+- *DNI:* ${dni}
+- *Teléfono:* ${phone}
+- *Domicilio:* ${address}`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/5492604279601?text=${encodedMessage}`;
+
+    // Redirect to WhatsApp
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+    // Reset form fields
+    setFullname('');
+    setDni('');
+    setPhone('');
+    setAddress('');
+    setConfirmPayment(false);
   };
 
   return (
@@ -70,27 +105,22 @@ const Collaborate = () => {
                 <p><span className="font-medium">Titular:</span> Club Lechero San Rafael - Asociación Civil</p>
                 <p><span className="font-medium">CUIT:</span> 30-71613910-3</p>
                 <p><span className="font-medium">CBU:</span> 0110485540048535150612</p>
-                </div>
+              </div>
             </div>
           </div>
 
           {/* Form */}
           <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
             <h3 className="text-2xl font-bold text-gray-900 mb-6">Tus Datos</h3>
-            <form 
-              className="space-y-5" 
-              onSubmit={(e) => {
-                e.preventDefault();
-                alert("¡Gracias por postularte como socio! Nos pondremos en contacto a la brevedad.");
-                (e.target as HTMLFormElement).reset();
-              }}
-            >
+            <form className="space-y-5" onSubmit={handleSubmit}>
               <div>
                 <label htmlFor="fullname" className="block text-sm font-medium text-gray-700 mb-1">Nombre y Apellido</label>
                 <input
                   type="text"
                   id="fullname"
                   required
+                  value={fullname}
+                  onChange={(e) => setFullname(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white"
                   placeholder="Ej: Juan Pérez"
                 />
@@ -102,6 +132,8 @@ const Collaborate = () => {
                   type="text"
                   id="dni"
                   required
+                  value={dni}
+                  onChange={(e) => setDni(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white"
                   placeholder="Ej: 12.345.678"
                 />
@@ -113,6 +145,8 @@ const Collaborate = () => {
                   type="tel"
                   id="phone"
                   required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white"
                   placeholder="Ej: 260 427-9601"
                 />
@@ -124,9 +158,29 @@ const Collaborate = () => {
                   type="text"
                   id="address"
                   required
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all bg-gray-50 focus:bg-white"
                   placeholder="Ej: Av. Mitre 123, San Rafael"
                 />
+              </div>
+
+              <div className="flex items-start mt-4">
+                <div className="flex items-center h-5">
+                  <input
+                    id="confirmPayment"
+                    type="checkbox"
+                    checked={confirmPayment}
+                    onChange={(e) => setConfirmPayment(e.target.checked)}
+                    required
+                    className="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary/20 focus:border-primary accent-primary cursor-pointer"
+                  />
+                </div>
+                <div className="ml-3 text-sm">
+                  <label htmlFor="confirmPayment" className="font-semibold text-gray-700 leading-tight block cursor-pointer select-none">
+                    Confirmo que ya realicé la transferencia/suscripción de $5.000 y me comprometo a enviar el comprobante en el chat de WhatsApp que se abrirá a continuación.
+                  </label>
+                </div>
               </div>
 
               <button
