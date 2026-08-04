@@ -2,7 +2,7 @@ import { Heart } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section id="inicio" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+    <section id="inicio" className="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
       {/* Background Image with Fallback & Overlay */}
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <img 

@@ -28,7 +28,7 @@ const Impact = () => {
   const secondaryActivities = activities.slice(1);
 
   return (
-    <section id="impacto" className="py-24 bg-white relative">
+    <section id="impacto" className="pt-12 pb-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nuestras Actividades</h2>
