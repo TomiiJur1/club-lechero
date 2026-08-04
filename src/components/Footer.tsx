@@ -75,37 +75,6 @@ const Footer = () => {
           </div>
           
         </div>
-        
-        {/* Newsletter Section */}
-        <div className="border-t border-gray-100 pt-8 pb-10 flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="max-w-md text-center lg:text-left">
-            <h4 className="text-lg font-bold text-gray-900 mb-1">Suscribite a nuestro Newsletter</h4>
-            <p className="text-gray-500 text-sm leading-relaxed">
-              Recibí informes trimestrales y fotos de nuestro impacto en los merenderos de San Rafael.
-            </p>
-          </div>
-          <form 
-            onSubmit={(e) => {
-              e.preventDefault();
-              alert("¡Gracias por suscribirte a nuestro boletín informativo! Pronto te enviaremos nuestras novedades.");
-              (e.target as HTMLFormElement).reset();
-            }} 
-            className="w-full max-w-md flex flex-col sm:flex-row gap-3"
-          >
-            <input 
-              type="email" 
-              required
-              placeholder="tu@email.com" 
-              className="flex-grow px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm transition-all bg-gray-50 focus:bg-white"
-            />
-            <button 
-              type="submit"
-              className="px-6 py-3 rounded-xl bg-gray-900 text-white font-semibold hover:bg-gray-800 transition-colors text-sm shadow-sm"
-            >
-              Suscribirme
-            </button>
-          </form>
-        </div>
 
         <div className="pt-8 border-t border-gray-100 flex justify-center items-center text-center">
           <p className="text-gray-400 text-sm">

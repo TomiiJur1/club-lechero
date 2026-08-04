@@ -32,14 +32,14 @@ const Hero = () => {
           </div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight leading-tight mb-8">
-            Cada litro de leche, cada alimento <br className="hidden md:block" />
+            Cada litro de leche <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">
               y cada ayuda llegan a quienes más lo necesitan 💙
             </span>
           </h1>
           
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Llevamos nutrición y apoyo a merenderos para asegurar que los niños de bajos recursos tengan la energía necesaria para crecer, jugar y aprender.
+            Llevamos nutrición y apoyo a merenderos sin subvención del estado para asegurar que los niños de bajos recursos tengan la energía necesaria para crecer, jugar y aprender.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
