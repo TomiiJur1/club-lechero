@@ -5,11 +5,11 @@ const Faq = () => {
   const faqs = [
     {
       question: '¿A qué merenderos ayuda el Club Lechero?',
-      answer: 'Apoyamos regularmente a 12 merenderos y comedores infantiles en San Rafael, Mendoza. Los voluntarios visitan personalmente los espacios cada mes para asegurar la entrega transparente y constatar las necesidades más urgentes.',
+      answer: 'Apoyamos a merenderos y comedores infantiles sin ayuda del estado en San Rafael, Mendoza. Los voluntarios visitan personalmente los espacios cada mes para asegurar la entrega transparente y constatar las necesidades más urgentes.',
     },
     {
       question: '¿Cómo puedo hacer donaciones materiales?',
-      answer: 'Recibimos leche en polvo, alimentos no perecederos (azúcar, cocoa, harinas), ropa de abrigo, calzado escolar e insumos escolares. Escribinos a nuestro WhatsApp para coordinar el punto de entrega más cercano en San Rafael.',
+      answer: 'Recibimos principalmente leche. También aceptamos alimentos no perecederos (azúcar, harinas, etc), ropa de abrigo, calzado escolar e insumos escolares. Escribinos a nuestro WhatsApp para coordinar el punto de entrega más cercano en San Rafael.',
     },
     {
       question: '¿Qué es y cómo funciona la suscripción de Mercado Pago?',
@@ -21,7 +21,7 @@ const Faq = () => {
     },
     {
       question: '¿Cómo puedo sumarme como voluntario activo?',
-      answer: '¡Es muy simple! Podes participar en las colectas de supermercados, clasificación de ropa, o distribución logística. Hace clic en "Postularme por WhatsApp" en la sección de formas de ayudar para que te agreguemos al grupo de voluntarios.',
+      answer: '¡Es muy simple! Podes participar en las colectas de supermercados, clasificación de ropa, o distribución logística. Unite como Socio para que te agreguemos al grupo de voluntarios.',
     },
   ];
 

@@ -3,7 +3,7 @@ import { Milk } from 'lucide-react';
 const Impact = () => {
   const activities = [
     {
-      title: 'Colecta de Leche y Alimentos',
+      title: 'Colecta de Leche',
       description: 'Realizamos campañas continuas para reunir leche y alimentos no perecederos, asegurando que los merenderos tengan lo esencial para la merienda.',
       image: '/images/food_collection_1785784673693.png',
     },
@@ -38,28 +38,26 @@ const Impact = () => {
         </div>
 
         {/* Actividad Principal: Colecta de Leche */}
-        <div className="max-w-4xl mx-auto mb-16">
-          <div className="flex flex-col md:flex-row rounded-3xl bg-white border-2 border-primary/20 overflow-hidden shadow-[0_10px_30px_-10px_rgba(59,130,246,0.15)] hover:shadow-[0_15px_40px_-10px_rgba(59,130,246,0.25)] transition-all duration-300 transform hover:-translate-y-1 group">
-            <div className="relative md:w-1/2 h-72 md:h-auto overflow-hidden">
+        <div className="max-w-2xl mx-auto mb-16">
+          <div className="flex flex-col rounded-3xl bg-white border-2 border-primary/20 overflow-hidden shadow-[0_10px_30px_-10px_rgba(59,130,246,0.15)] hover:shadow-[0_15px_40px_-10px_rgba(59,130,246,0.25)] transition-all duration-300 transform hover:-translate-y-1 group">
+            <div className="relative h-72 md:h-96 overflow-hidden">
               <img 
                 src={mainActivity.image} 
                 alt={mainActivity.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/60 md:from-black/40 to-transparent opacity-80"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-80"></div>
             </div>
             
-            <div className="p-8 md:p-12 md:w-1/2 flex flex-col justify-center">
-              <div className="flex">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold bg-primary/10 text-primary mb-4 border border-primary/20">
-                  <Milk className="w-4 h-4" />
-                  Actividad Principal
-                </span>
-              </div>
+            <div className="p-8 md:p-10 flex flex-col items-center text-center">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold bg-primary/10 text-primary mb-4 border border-primary/20">
+                <Milk className="w-4 h-4" />
+                Actividad Principal
+              </span>
               <h3 className="text-2xl md:text-3xl font-extrabold text-gray-900 leading-tight mb-4">
                 {mainActivity.title}
               </h3>
-              <p className="text-gray-600 leading-relaxed text-lg">
+              <p className="text-gray-600 leading-relaxed text-lg max-w-lg">
                 {mainActivity.description}
               </p>
             </div>
