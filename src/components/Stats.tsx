@@ -1,4 +1,72 @@
+import { useState, useEffect, useRef } from 'react';
 import { Milk, Users, Home, HeartHandshake } from 'lucide-react';
+
+interface AnimatedNumberProps {
+  value: string;
+}
+
+const AnimatedNumber = ({ value }: AnimatedNumberProps) => {
+  const [displayValue, setDisplayValue] = useState('0');
+  const [isVisible, setIsVisible] = useState(false);
+  const elementRef = useRef<HTMLSpanElement>(null);
+
+  const numericPart = value.replace(/[^\d]/g, '');
+  const targetNumber = parseInt(numericPart, 10) || 0;
+  const isFormatted = value.includes('.');
+  const suffix = value.includes('+') ? '+' : '';
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    let startTimestamp: number | null = null;
+    const duration = 2000;
+
+    const step = (timestamp: number) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      
+      const easedProgress = progress * (2 - progress);
+      const current = Math.floor(easedProgress * targetNumber);
+
+      let formatted = current.toString();
+      if (isFormatted) {
+        formatted = current.toLocaleString('es-AR');
+      }
+
+      setDisplayValue(formatted + suffix);
+
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        setDisplayValue(value);
+      }
+    };
+
+    window.requestAnimationFrame(step);
+  }, [isVisible, targetNumber, isFormatted, suffix, value]);
+
+  return <span ref={elementRef}>{displayValue}</span>;
+};
 
 const Stats = () => {
   const stats = [
@@ -45,7 +113,7 @@ const Stats = () => {
                 {stat.icon}
               </div>
               <span className="text-4xl lg:text-5xl font-black text-gray-900 tracking-tight block mb-2">
-                {stat.value}
+                <AnimatedNumber value={stat.value} />
               </span>
               <h3 className="text-lg font-bold text-gray-800 mb-2">
                 {stat.label}

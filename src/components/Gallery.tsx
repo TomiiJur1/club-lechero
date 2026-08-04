@@ -1,4 +1,9 @@
+import { useState, useEffect } from 'react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+
 const Gallery = () => {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
   const items = [
     {
       image: '/images/food_collection_1785784673693.png',
@@ -26,6 +31,23 @@ const Gallery = () => {
     },
   ];
 
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveIndex(null);
+      } else if (e.key === 'ArrowRight') {
+        setActiveIndex((prev) => (prev !== null ? (prev + 1) % items.length : null));
+      } else if (e.key === 'ArrowLeft') {
+        setActiveIndex((prev) => (prev !== null ? (prev - 1 + items.length) % items.length : null));
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeIndex, items.length]);
+
   return (
     <section id="galeria" className="py-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -44,7 +66,8 @@ const Gallery = () => {
           {items.map((item, index) => (
             <div 
               key={index} 
-              className="group bg-gray-50 rounded-3xl overflow-hidden border border-gray-100/80 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+              onClick={() => setActiveIndex(index)}
+              className="group bg-gray-50 rounded-3xl overflow-hidden border border-gray-100/80 hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer"
             >
               <div className="relative overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3]">
                 <img 
@@ -69,6 +92,66 @@ const Gallery = () => {
         </div>
 
       </div>
+
+      {/* Lightbox Modal */}
+      {activeIndex !== null && (
+        <div 
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in"
+          onClick={() => setActiveIndex(null)}
+        >
+          {/* Close button */}
+          <button 
+            onClick={() => setActiveIndex(null)}
+            className="absolute top-6 right-6 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all duration-200 cursor-pointer"
+            aria-label="Cerrar"
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          {/* Navigation - Prev */}
+          <button 
+            onClick={(e) => {
+              e.stopPropagation();
+              setActiveIndex((prev) => (prev !== null ? (prev - 1 + items.length) % items.length : null));
+            }}
+            className="absolute left-4 sm:left-6 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all duration-200 cursor-pointer"
+            aria-label="Anterior"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+
+          {/* Center Content */}
+          <div 
+            className="max-w-4xl max-h-[85vh] flex flex-col items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img 
+              src={items[activeIndex].image} 
+              alt={items[activeIndex].title} 
+              className="max-w-full max-h-[70vh] object-contain rounded-2xl shadow-2xl animate-scale-in"
+            />
+            <div className="mt-5 text-center text-white max-w-xl px-4">
+              <span className="text-xs font-semibold px-3 py-1 bg-primary text-white rounded-full uppercase tracking-wider mb-2.5 inline-block">
+                {items[activeIndex].tag}
+              </span>
+              <h3 className="text-xl font-bold">{items[activeIndex].title}</h3>
+              <p className="text-white/70 text-sm mt-1.5 leading-relaxed">{items[activeIndex].description}</p>
+            </div>
+          </div>
+
+          {/* Navigation - Next */}
+          <button 
+            onClick={(e) => {
+              e.stopPropagation();
+              setActiveIndex((prev) => (prev !== null ? (prev + 1) % items.length : null));
+            }}
+            className="absolute right-4 sm:right-6 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all duration-200 cursor-pointer"
+            aria-label="Siguiente"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+        </div>
+      )}
     </section>
   );
 };
