@@ -1,38 +1,32 @@
 import { useState, useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 
 const Gallery = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  const items = [
-    {
-      image: '/images/food_collection_1785784673693.png',
-      tag: 'Colecta',
-      title: 'Campañas de Alimentos',
-      description: 'Colectas periódicas de leche en polvo y alimentos no perecederos en supermercados de la ciudad.',
-    },
-    {
-      image: '/images/clothes_donation_1785784754919.png',
-      tag: 'Abrigo',
-      title: 'Campaña de Invierno',
-      description: 'Clasificación y entrega de ropa de abrigo y calzado para proteger a las familias de las bajas temperaturas.',
-    },
-    {
-      image: '/images/school_supplies_1785784802504.png',
-      tag: 'Educación',
-      title: 'Vuelta a Clases',
-      description: 'Distribución de kits de útiles y mochilas escolares para garantizar el inicio de clases de cada niño.',
-    },
-    {
-      image: '/images/community_support_1785784904888.png',
-      tag: 'Comunidad',
-      title: 'Entrega en Merenderos',
-      description: 'El momento en que toda la ayuda llega a destino. Recorremos mensualmente los merenderos para entregar insumos.',
-    },
-  ];
+  const [items, setItems] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    const fetchItems = async () => {
+      setLoading(true);
+      const { data, error } = await supabase
+        .from('gallery')
+        .select('*')
+        .order('created_at', { ascending: false });
+        
+      if (!error && data) {
+        setItems(data);
+      }
+      setLoading(false);
+    };
+    
+    fetchItems();
+  }, []);
+
+  useEffect(() => {
+    if (activeIndex === null || items.length === 0) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -62,34 +56,44 @@ const Gallery = () => {
         </div>
 
         {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-          {items.map((item, index) => (
-            <div 
-              key={index} 
-              onClick={() => setActiveIndex(index)}
-              className="group bg-gray-50 rounded-3xl overflow-hidden border border-gray-100/80 hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer"
-            >
-              <div className="relative overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3]">
-                <img 
-                  src={item.image} 
-                  alt={item.title} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1 bg-white/95 text-gray-800 rounded-full shadow-sm">
-                  {item.tag}
-                </span>
+        {loading ? (
+          <div className="flex justify-center items-center py-20">
+            <Loader2 className="w-12 h-12 animate-spin text-primary" />
+          </div>
+        ) : items.length === 0 ? (
+          <div className="text-center py-20">
+            <p className="text-gray-500 text-lg">La galería de fotos está vacía por el momento.</p>
+          </div>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            {items.map((item, index) => (
+              <div 
+                key={item.id || index} 
+                onClick={() => setActiveIndex(index)}
+                className="group bg-gray-50 rounded-3xl overflow-hidden border border-gray-100/80 hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer"
+              >
+                <div className="relative overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3]">
+                  <img 
+                    src={item.image_url} 
+                    alt={item.title} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1 bg-white/95 text-gray-800 rounded-full shadow-sm">
+                    {item.tag}
+                  </span>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors line-clamp-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-gray-500 text-sm leading-relaxed line-clamp-3">
+                    {item.description}
+                  </p>
+                </div>
               </div>
-              <div className="p-6">
-                <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-gray-500 text-sm leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
       </div>
 
@@ -126,7 +130,7 @@ const Gallery = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <img 
-              src={items[activeIndex].image} 
+              src={items[activeIndex].image_url} 
               alt={items[activeIndex].title} 
               className="max-w-full max-h-[70vh] object-contain rounded-2xl shadow-2xl animate-scale-in"
             />
