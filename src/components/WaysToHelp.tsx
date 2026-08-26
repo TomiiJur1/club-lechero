@@ -48,7 +48,9 @@ const WaysToHelp = () => {
               </p>
             </div>
             <a 
-              href="#sumate"
+              href="https://wa.me/5492604279601?text=Hola!%20Quiero%20sumarme%20como%20voluntario%20para%20ayudar%20personalmente%20en%20las%20actividades%20del%20Club%20Lechero."
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center w-full py-3 px-4 rounded-xl text-white bg-primary hover:bg-primary-dark font-semibold transition-all text-center text-sm shadow-md hover:shadow-lg"
             >
               Postularme
