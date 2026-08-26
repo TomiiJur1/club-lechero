@@ -7,6 +7,7 @@ import Impact from './components/Impact';
 import WaysToHelp from './components/WaysToHelp';
 import Collaborate from './components/Collaborate';
 import Gallery from './components/Gallery';
+import VideoSection from './components/VideoSection';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
 
@@ -24,6 +25,7 @@ const PublicHome = () => (
       <WaysToHelp />
       <Collaborate />
       <Gallery />
+      <VideoSection />
       <Faq />
     </main>
     <Footer />
