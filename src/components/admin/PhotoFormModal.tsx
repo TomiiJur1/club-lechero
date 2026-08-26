@@ -197,8 +197,7 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
                 <label className="block text-sm font-medium text-gray-700 mb-1">Etiqueta (Tag)</label>
                 <input 
                   type="text"
-                  required
-                  placeholder="Ej: Colecta"
+                  placeholder="Ej: Colecta (Opcional)"
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
                   value={tag}
                   onChange={e => setTag(e.target.value)}
@@ -210,8 +209,7 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
               <label className="block text-sm font-medium text-gray-700 mb-1">Título</label>
               <input 
                 type="text"
-                required
-                placeholder="Título corto"
+                placeholder="Título corto (Opcional)"
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
                 value={title}
                 onChange={e => setTitle(e.target.value)}
@@ -221,9 +219,8 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
               <textarea 
-                required
                 rows={3}
-                placeholder="Breve descripción de la actividad..."
+                placeholder="Breve descripción de la actividad... (Opcional)"
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none resize-none"
                 value={description}
                 onChange={e => setDescription(e.target.value)}
