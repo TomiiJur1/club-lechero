@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { X, Upload, Loader2 } from 'lucide-react';
 import { supabase, type GalleryItem } from '../../lib/supabase';
 import ImageCropper from './ImageCropper';
+import BlurTool from './BlurTool';
 
 interface PhotoFormModalProps {
   isOpen: boolean;
@@ -14,12 +15,14 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
   const [tag, setTag] = useState(itemToEdit?.tag || '');
   const [title, setTitle] = useState(itemToEdit?.title || '');
   const [description, setDescription] = useState(itemToEdit?.description || '');
+  const [category, setCategory] = useState<'daily' | 'history'>(itemToEdit?.category || 'daily');
   
   const [rawImage, setRawImage] = useState<string | null>(null);
   const [croppedBlob, setCroppedBlob] = useState<Blob | null>(null);
   const [croppedPreviewUrl, setCroppedPreviewUrl] = useState<string | null>(itemToEdit?.image_url || null);
   
   const [isCropping, setIsCropping] = useState(false);
+  const [isBlurring, setIsBlurring] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
   
@@ -40,10 +43,18 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
   };
 
   const handleCropDone = (blob: Blob) => {
-    setCroppedBlob(blob);
-    setCroppedPreviewUrl(URL.createObjectURL(blob));
+    const url = URL.createObjectURL(blob);
+    setCroppedPreviewUrl(url);
     setIsCropping(false);
     setRawImage(null);
+    // After crop, go to blur tool
+    setIsBlurring(true);
+  };
+
+  const handleBlurDone = (blob: Blob) => {
+    setCroppedBlob(blob);
+    setCroppedPreviewUrl(URL.createObjectURL(blob));
+    setIsBlurring(false);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -60,7 +71,7 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
     try {
       let finalImageUrl = itemToEdit?.image_url || '';
 
-      // Si hay una nueva imagen recortada, subirla al Storage
+      // Si hay una nueva imagen procesada, subirla al Storage
       if (croppedBlob) {
         const fileName = `gallery_${Date.now()}.jpg`;
         const { error: uploadError } = await supabase.storage
@@ -83,7 +94,8 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
         image_url: finalImageUrl,
         tag,
         title,
-        description
+        description,
+        category
       };
 
       if (itemToEdit) {
@@ -129,18 +141,27 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
             
             {/* Image Selection & Preview */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Imagen (Proporción 4:3)</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Imagen</label>
               
               {croppedPreviewUrl ? (
                 <div className="relative aspect-[4/3] w-full max-w-sm overflow-hidden rounded-xl border-2 border-dashed border-gray-300">
                   <img src={croppedPreviewUrl} alt="Preview" className="w-full h-full object-cover" />
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="absolute inset-0 bg-black/50 text-white opacity-0 hover:opacity-100 flex items-center justify-center transition-opacity font-medium"
-                  >
-                    Cambiar Imagen
-                  </button>
+                  <div className="absolute inset-0 bg-black/50 text-white opacity-0 hover:opacity-100 flex flex-col items-center justify-center gap-2 transition-opacity font-medium">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/40 transition-colors"
+                    >
+                      Cambiar Imagen
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsBlurring(true)}
+                      className="px-4 py-2 bg-primary/80 rounded-lg hover:bg-primary transition-colors"
+                    >
+                      Difuminar Rostros
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div 
@@ -162,6 +183,17 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
 
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2 sm:col-span-1">
+                <label className="block text-sm font-medium text-gray-700 mb-1">Categoría</label>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value as 'daily' | 'history')}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none bg-white"
+                >
+                  <option value="daily">Actividad Diaria</option>
+                  <option value="history">Últimos 10 años</option>
+                </select>
+              </div>
+              <div className="col-span-2 sm:col-span-1">
                 <label className="block text-sm font-medium text-gray-700 mb-1">Etiqueta (Tag)</label>
                 <input 
                   type="text"
@@ -172,17 +204,18 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
                   onChange={e => setTag(e.target.value)}
                 />
               </div>
-              <div className="col-span-2 sm:col-span-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">Título</label>
-                <input 
-                  type="text"
-                  required
-                  placeholder="Título corto"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
-                  value={title}
-                  onChange={e => setTitle(e.target.value)}
-                />
-              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Título</label>
+              <input 
+                type="text"
+                required
+                placeholder="Título corto"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                value={title}
+                onChange={e => setTitle(e.target.value)}
+              />
             </div>
 
             <div>
@@ -228,6 +261,14 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
             setIsCropping(false);
             setRawImage(null);
           }}
+        />
+      )}
+
+      {isBlurring && croppedPreviewUrl && (
+        <BlurTool 
+          imageSrc={croppedPreviewUrl}
+          onSave={handleBlurDone}
+          onCancel={() => setIsBlurring(false)}
         />
       )}
     </>

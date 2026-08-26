@@ -142,8 +142,13 @@ const AdminGallery = () => {
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
-                  <span className="absolute bottom-2 left-2 text-xs font-semibold px-2 py-1 bg-black/60 text-white rounded-md backdrop-blur-sm">
-                    {item.tag}
+                  <span className="absolute bottom-2 left-2 flex gap-2">
+                    <span className="text-xs font-semibold px-2 py-1 bg-black/60 text-white rounded-md backdrop-blur-sm">
+                      {item.tag}
+                    </span>
+                    <span className={`text-xs font-semibold px-2 py-1 text-white rounded-md backdrop-blur-sm ${item.category === 'history' ? 'bg-amber-500/80' : 'bg-blue-500/80'}`}>
+                      {item.category === 'history' ? 'Últimos 10 años' : 'Diaria'}
+                    </span>
                   </span>
                 </div>
                 <div className="p-4 flex-1 flex flex-col">
