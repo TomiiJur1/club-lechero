@@ -3,8 +3,8 @@ import { Milk } from 'lucide-react';
 const Impact = () => {
   const activities = [
     {
-      title: 'Colecta de Leche',
-      description: 'Realizamos campañas continuas para reunir leche y alimentos no perecederos, asegurando que los merenderos tengan lo esencial para la merienda.',
+      title: 'Colecta de Leche Larga Vida',
+      description: 'Realizamos campañas continuas para reunir leche larga vida y alimentos no perecederos, asegurando que los merenderos tengan lo esencial para la merienda.',
       image: '/images/food_collection_1785784673693.png',
     },
     {
@@ -37,7 +37,7 @@ const Impact = () => {
           </p>
         </div>
 
-        {/* Actividad Principal: Colecta de Leche */}
+        {/* Actividad Principal: Colecta de Leche Larga Vida */}
         <div className="max-w-2xl mx-auto mb-16">
           <div className="flex flex-col rounded-3xl bg-white border-2 border-primary/20 overflow-hidden shadow-[0_10px_30px_-10px_rgba(59,130,246,0.15)] hover:shadow-[0_15px_40px_-10px_rgba(59,130,246,0.25)] transition-all duration-300 transform hover:-translate-y-1 group">
             <div className="relative h-72 md:h-96 overflow-hidden">

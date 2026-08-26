@@ -27,7 +27,7 @@ const Collaborate = () => {
       return;
     }
 
-    const message = `¡Hola! Quiero registrarme como Socio del Club Lechero. Ya realicé la transferencia/suscripción de $5.000 y adjunto aquí el comprobante.
+    const message = `¡Hola! Quiero registrarme como Socio del Club Lechero. Ya realicé la transferencia/suscripción de $10.000 y adjunto aquí el comprobante.
 
 Mis datos son:
 - *Nombre y Apellido:* ${fullname}
@@ -70,7 +70,7 @@ Mis datos son:
             <div className="mb-6">
               <div className="py-4 px-6 rounded-2xl text-center border-2 border-primary bg-primary/5 text-primary">
                 <span className="block text-xs font-semibold uppercase tracking-wider text-primary/70 mb-1">Cuota Mensual Única</span>
-                <span className="text-3xl font-extrabold">$5.000</span>
+                <span className="text-3xl font-extrabold">$10.000</span>
                 <span className="text-sm font-medium text-primary/80"> / mes</span>
               </div>
             </div>
@@ -178,7 +178,7 @@ Mis datos son:
                 </div>
                 <div className="ml-3 text-sm">
                   <label htmlFor="confirmPayment" className="font-semibold text-gray-700 leading-tight block cursor-pointer select-none">
-                    Confirmo que ya realicé la transferencia/suscripción de $5.000 y me comprometo a enviar el comprobante en el chat de WhatsApp que se abrirá a continuación.
+                    Confirmo que ya realicé la transferencia/suscripción de $10.000 y me comprometo a enviar el comprobante en el chat de WhatsApp que se abrirá a continuación.
                   </label>
                 </div>
               </div>
@@ -209,7 +209,7 @@ Mis datos son:
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">Enlace en modo Demostración</h3>
               <p className="text-gray-600 text-sm leading-relaxed mb-6 font-normal">
-                Para que las suscripciones funcionen, debés ingresar a tu panel de **Mercado Pago**, crear un plan de suscripción de **$5.000 mensual** y reemplazar el enlace placeholder en el archivo:
+                Para que las suscripciones funcionen, debés ingresar a tu panel de **Mercado Pago**, crear un plan de suscripción de **$10.000 mensual** y reemplazar el enlace placeholder en el archivo:
                 <br />
                 <code className="block mt-3 p-2 bg-gray-50 rounded-lg text-primary text-xs font-mono break-all select-all">
                   src/components/Collaborate.tsx (línea 5)

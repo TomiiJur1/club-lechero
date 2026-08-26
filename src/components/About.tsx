@@ -21,7 +21,7 @@ const About = () => {
                 <strong>Asociación Civil Club Lechero</strong> es una organización sin fines de lucro nacida en San Rafael, Mendoza. Nuestro propósito inicial fue claro y urgente: asegurar que ningún niño asista a su merendero con la panza vacía.
               </p>
               <p>
-                Con el paso del tiempo, entendimos que la desnutrición y la falta de oportunidades no se combaten solo con leche. Por eso, expandimos nuestras actividades para recolectar ropa de abrigo, calzado, útiles escolares y colaborar en el desarrollo estructural de los merenderos que acompañamos día a día.
+                Con el paso del tiempo, entendimos que la desnutrición y la falta de oportunidades no se combaten solo con leche larga vida. Por eso, expandimos nuestras actividades para recolectar ropa de abrigo, calzado, útiles escolares y colaborar en el desarrollo estructural de los merenderos que acompañamos día a día.
               </p>
               <p>
                 No dependemos de banderas políticas ni religiosas. Nos movemos gracias a la confianza y la solidaridad de personas individuales, comercios y empresas que eligen ser parte activa de la transformación de nuestra comunidad.

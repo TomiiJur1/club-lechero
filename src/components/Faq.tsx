@@ -9,7 +9,7 @@ const Faq = () => {
     },
     {
       question: '¿Cómo puedo hacer donaciones materiales?',
-      answer: 'Recibimos principalmente leche. También aceptamos alimentos no perecederos (azúcar, harinas, etc), ropa de abrigo, calzado escolar e insumos escolares. Escribinos a nuestro WhatsApp para coordinar el punto de entrega más cercano en San Rafael.',
+      answer: 'Recibimos principalmente leche larga vida. También aceptamos alimentos no perecederos (azúcar, harinas, etc), ropa de abrigo, calzado escolar e insumos escolares. Escribinos a nuestro WhatsApp para coordinar el punto de entrega más cercano en San Rafael.',
     },
     {
       question: '¿Qué es y cómo funciona la suscripción de Mercado Pago?',

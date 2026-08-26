@@ -73,7 +73,7 @@ const Stats = () => {
     {
       icon: <Milk className="w-8 h-8 group-hover:text-white transition-colors duration-300" />,
       value: '15.200+',
-      label: 'Litros de Leche',
+      label: 'Litros de Leche Larga Vida',
       description: 'Reunidos y distribuidos en San Rafael.',
     },
     {

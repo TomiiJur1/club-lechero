@@ -63,7 +63,7 @@ const WaysToHelp = () => {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">Donaciones Materiales</h3>
               <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                Recibimos alimentos no perecederos (leche en polvo, azúcar, cocoa), ropa de abrigo, calzado infantil en buen estado y útiles escolares para armar mochilas.
+                Recibimos alimentos no perecederos (leche larga vida, leche en polvo, azúcar, cocoa), ropa de abrigo, calzado infantil en buen estado y útiles escolares para armar mochilas.
               </p>
             </div>
             <a 
