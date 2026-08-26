@@ -11,6 +11,7 @@ const AdminGallery = () => {
   
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [itemToEdit, setItemToEdit] = useState<GalleryItem | null>(null);
+  const [modalCategory, setModalCategory] = useState<'daily' | 'history'>('daily');
 
   useEffect(() => {
     const isAuth = localStorage.getItem('admin_auth');
@@ -43,7 +44,6 @@ const AdminGallery = () => {
 
   const handleDelete = async (item: GalleryItem) => {
     if (window.confirm(`¿Estás seguro de que deseas eliminar "${item.title}"?`)) {
-      // Borrar de la base de datos
       const { error: dbError } = await supabase
         .from('gallery')
         .delete()
@@ -54,7 +54,6 @@ const AdminGallery = () => {
         return;
       }
       
-      // Intentar borrar del Storage (opcional pero recomendado)
       try {
         const urlParts = item.image_url.split('/');
         const fileName = urlParts[urlParts.length - 1];
@@ -67,14 +66,79 @@ const AdminGallery = () => {
     }
   };
 
-  const openNewModal = () => {
+  const openNewModal = (category: 'daily' | 'history') => {
     setItemToEdit(null);
+    setModalCategory(category);
     setIsModalOpen(true);
   };
 
   const openEditModal = (item: GalleryItem) => {
     setItemToEdit(item);
+    setModalCategory(item.category || 'daily');
     setIsModalOpen(true);
+  };
+
+  const dailyItems = items.filter(i => !i.category || i.category === 'daily');
+  const historyItems = items.filter(i => i.category === 'history');
+
+  const renderGrid = (galleryItems: GalleryItem[], categoryName: string, categoryValue: 'daily' | 'history') => {
+    if (galleryItems.length === 0) {
+      return (
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-12 text-center flex flex-col items-center mb-12">
+          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+            <ImageIcon className="w-8 h-8 text-gray-400" />
+          </div>
+          <h3 className="text-xl font-bold text-gray-900 mb-2">No hay fotos en la sección {categoryName}</h3>
+          <p className="text-gray-500 mb-6">Aún no has agregado ninguna foto en esta sección.</p>
+          <button 
+            onClick={() => openNewModal(categoryValue)}
+            className="px-6 py-3 bg-primary text-white rounded-xl hover:bg-primary-dark transition-colors font-medium"
+          >
+            Agregar la primera foto
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
+        {galleryItems.map((item) => (
+          <div key={item.id} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 group flex flex-col">
+            <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
+              <img src={item.image_url} alt={item.title} className="w-full h-full object-cover" />
+              <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button 
+                  onClick={() => openEditModal(item)}
+                  className="p-2 bg-white/90 hover:bg-white text-gray-700 rounded-lg shadow-sm backdrop-blur-sm transition-colors"
+                  title="Editar"
+                >
+                  <Edit2 className="w-4 h-4" />
+                </button>
+                <button 
+                  onClick={() => handleDelete(item)}
+                  className="p-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg shadow-sm backdrop-blur-sm transition-colors"
+                  title="Eliminar"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+              <span className="absolute bottom-2 left-2 flex gap-2">
+                <span className="text-xs font-semibold px-2 py-1 bg-black/60 text-white rounded-md backdrop-blur-sm">
+                  {item.tag || 'Sin etiqueta'}
+                </span>
+                <span className={`text-xs font-semibold px-2 py-1 text-white rounded-md backdrop-blur-sm ${item.category === 'history' ? 'bg-amber-500/80' : 'bg-blue-500/80'}`}>
+                  {item.category === 'history' ? 'Últimos 10 años' : 'Diaria'}
+                </span>
+              </span>
+            </div>
+            <div className="p-4 flex-1 flex flex-col">
+              <h3 className="font-bold text-gray-900 mb-1 line-clamp-1">{item.title || 'Sin título'}</h3>
+              <p className="text-sm text-gray-500 line-clamp-2">{item.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
   };
 
   return (
@@ -92,13 +156,6 @@ const AdminGallery = () => {
             >
               Cerrar Sesión
             </button>
-            <button 
-              onClick={openNewModal}
-              className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors font-medium flex items-center gap-2 shadow-sm"
-            >
-              <Plus className="w-5 h-5" />
-              Nueva Foto
-            </button>
           </div>
         </div>
         
@@ -106,58 +163,36 @@ const AdminGallery = () => {
           <div className="flex justify-center items-center py-24">
             <Loader2 className="w-10 h-10 animate-spin text-primary" />
           </div>
-        ) : items.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-12 text-center flex flex-col items-center">
-            <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-              <ImageIcon className="w-8 h-8 text-gray-400" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-2">No hay fotos en la galería</h3>
-            <p className="text-gray-500 mb-6">Aún no has agregado ninguna foto. Haz clic en "Nueva Foto" para comenzar.</p>
-            <button 
-              onClick={openNewModal}
-              className="px-6 py-3 bg-primary text-white rounded-xl hover:bg-primary-dark transition-colors font-medium"
-            >
-              Agregar la primera foto
-            </button>
-          </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {items.map((item) => (
-              <div key={item.id} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 group flex flex-col">
-                <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
-                  <img src={item.image_url} alt={item.title} className="w-full h-full object-cover" />
-                  <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button 
-                      onClick={() => openEditModal(item)}
-                      className="p-2 bg-white/90 hover:bg-white text-gray-700 rounded-lg shadow-sm backdrop-blur-sm transition-colors"
-                      title="Editar"
-                    >
-                      <Edit2 className="w-4 h-4" />
-                    </button>
-                    <button 
-                      onClick={() => handleDelete(item)}
-                      className="p-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg shadow-sm backdrop-blur-sm transition-colors"
-                      title="Eliminar"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                  <span className="absolute bottom-2 left-2 flex gap-2">
-                    <span className="text-xs font-semibold px-2 py-1 bg-black/60 text-white rounded-md backdrop-blur-sm">
-                      {item.tag}
-                    </span>
-                    <span className={`text-xs font-semibold px-2 py-1 text-white rounded-md backdrop-blur-sm ${item.category === 'history' ? 'bg-amber-500/80' : 'bg-blue-500/80'}`}>
-                      {item.category === 'history' ? 'Últimos 10 años' : 'Diaria'}
-                    </span>
-                  </span>
-                </div>
-                <div className="p-4 flex-1 flex flex-col">
-                  <h3 className="font-bold text-gray-900 mb-1 line-clamp-1">{item.title}</h3>
-                  <p className="text-sm text-gray-500 line-clamp-2">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <>
+            {/* Actividades Diarias */}
+            <div className="mb-6 flex justify-between items-center">
+              <h2 className="text-2xl font-bold text-gray-900">Actividades Diarias</h2>
+              <button 
+                onClick={() => openNewModal('daily')}
+                className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-medium flex items-center gap-2 shadow-sm"
+              >
+                <Plus className="w-5 h-5" />
+                Agregar Foto Diaria
+              </button>
+            </div>
+            {renderGrid(dailyItems, "Actividades Diarias", 'daily')}
+
+            <div className="h-px bg-gray-200 w-full my-10"></div>
+
+            {/* Últimos 10 Años */}
+            <div className="mb-6 flex justify-between items-center">
+              <h2 className="text-2xl font-bold text-gray-900">Álbum: Últimos 10 Años</h2>
+              <button 
+                onClick={() => openNewModal('history')}
+                className="px-4 py-2 bg-amber-500 text-white rounded-lg hover:bg-amber-600 transition-colors font-medium flex items-center gap-2 shadow-sm"
+              >
+                <Plus className="w-5 h-5" />
+                Agregar Foto Histórica
+              </button>
+            </div>
+            {renderGrid(historyItems, "Últimos 10 Años", 'history')}
+          </>
         )}
       </div>
 
@@ -165,6 +200,7 @@ const AdminGallery = () => {
         <PhotoFormModal
           isOpen={isModalOpen}
           itemToEdit={itemToEdit}
+          fixedCategory={modalCategory}
           onClose={() => setIsModalOpen(false)}
           onSaved={() => {
             setIsModalOpen(false);

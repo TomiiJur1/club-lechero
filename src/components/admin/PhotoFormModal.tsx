@@ -9,13 +9,13 @@ interface PhotoFormModalProps {
   onClose: () => void;
   onSaved: () => void;
   itemToEdit?: GalleryItem | null;
+  fixedCategory: 'daily' | 'history';
 }
 
-const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModalProps) => {
+const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit, fixedCategory }: PhotoFormModalProps) => {
   const [tag, setTag] = useState(itemToEdit?.tag || '');
   const [title, setTitle] = useState(itemToEdit?.title || '');
   const [description, setDescription] = useState(itemToEdit?.description || '');
-  const [category, setCategory] = useState<'daily' | 'history'>(itemToEdit?.category || 'daily');
   
   const [rawImage, setRawImage] = useState<string | null>(null);
   const [croppedBlob, setCroppedBlob] = useState<Blob | null>(null);
@@ -95,7 +95,7 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
         tag,
         title,
         description,
-        category
+        category: fixedCategory
       };
 
       if (itemToEdit) {
@@ -131,6 +131,9 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
           <div className="flex justify-between items-center p-6 border-b border-gray-100">
             <h2 className="text-xl font-bold text-gray-900">
               {itemToEdit ? 'Editar Foto' : 'Agregar Nueva Foto'}
+              <span className={`ml-3 text-xs font-semibold px-2 py-1 rounded-md text-white align-middle ${fixedCategory === 'history' ? 'bg-amber-500' : 'bg-blue-500'}`}>
+                {fixedCategory === 'history' ? 'Últimos 10 años' : 'Diaria'}
+              </span>
             </h2>
             <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">
               <X className="w-6 h-6" />
@@ -183,17 +186,6 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
 
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2 sm:col-span-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">Categoría</label>
-                <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value as 'daily' | 'history')}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none bg-white"
-                >
-                  <option value="daily">Actividad Diaria</option>
-                  <option value="history">Últimos 10 años</option>
-                </select>
-              </div>
-              <div className="col-span-2 sm:col-span-1">
                 <label className="block text-sm font-medium text-gray-700 mb-1">Etiqueta (Tag)</label>
                 <input 
                   type="text"
@@ -203,17 +195,16 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit }: PhotoFormModal
                   onChange={e => setTag(e.target.value)}
                 />
               </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Título</label>
-              <input 
-                type="text"
-                placeholder="Título corto (Opcional)"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
-                value={title}
-                onChange={e => setTitle(e.target.value)}
-              />
+              <div className="col-span-2 sm:col-span-1">
+                <label className="block text-sm font-medium text-gray-700 mb-1">Título</label>
+                <input 
+                  type="text"
+                  placeholder="Título corto (Opcional)"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                  value={title}
+                  onChange={e => setTitle(e.target.value)}
+                />
+              </div>
             </div>
 
             <div>
