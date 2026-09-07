@@ -105,9 +105,6 @@ const Gallery = () => {
                             alt={item.title}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                           />
-                          <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1 bg-white/95 text-gray-800 rounded-full shadow-sm">
-                            {item.tag}
-                          </span>
                         </div>
                         <div className="p-5">
                           <h3 className="text-base font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors line-clamp-1">
@@ -151,11 +148,6 @@ const Gallery = () => {
                             alt={item.title}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                           />
-                          {item.tag && (
-                            <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1 bg-white/95 text-purple-800 rounded-full shadow-sm">
-                              {item.tag}
-                            </span>
-                          )}
                         </div>
                         <div className="p-5">
                           <h3 className="text-base font-bold text-gray-900 mb-1 group-hover:text-purple-600 transition-colors line-clamp-1">
@@ -256,9 +248,6 @@ const Gallery = () => {
             />
             <div className="mt-6 text-center text-white max-w-2xl px-4">
               <div className="flex items-center justify-center gap-3 mb-3">
-                <span className="text-xs font-semibold px-3 py-1 bg-primary text-white rounded-full uppercase tracking-wider">
-                  {lightboxItems[activeIndex].tag}
-                </span>
                 <span className="text-xs font-medium text-white/50">
                   {activeIndex + 1} de {lightboxItems.length}
                 </span>

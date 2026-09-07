@@ -13,7 +13,6 @@ interface PhotoFormModalProps {
 }
 
 const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit, fixedCategory }: PhotoFormModalProps) => {
-  const [tag, setTag] = useState(itemToEdit?.tag || '');
   const [title, setTitle] = useState(itemToEdit?.title || '');
   const [description, setDescription] = useState(itemToEdit?.description || '');
   
@@ -92,7 +91,6 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit, fixedCategory }:
 
       const payload = {
         image_url: finalImageUrl,
-        tag,
         title,
         description,
         category: fixedCategory
@@ -188,18 +186,8 @@ const PhotoFormModal = ({ isOpen, onClose, onSaved, itemToEdit, fixedCategory }:
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="col-span-2 sm:col-span-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">Etiqueta (Tag)</label>
-                <input 
-                  type="text"
-                  placeholder="Ej: Colecta (Opcional)"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
-                  value={tag}
-                  onChange={e => setTag(e.target.value)}
-                />
-              </div>
-              <div className="col-span-2 sm:col-span-1">
+            <div className="grid grid-cols-1 gap-4">
+              <div className="col-span-1">
                 <label className="block text-sm font-medium text-gray-700 mb-1">Título</label>
                 <input 
                   type="text"

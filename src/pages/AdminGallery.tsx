@@ -124,9 +124,6 @@ const AdminGallery = () => {
                 </button>
               </div>
               <span className="absolute bottom-2 left-2 flex gap-2">
-                <span className="text-xs font-semibold px-2 py-1 bg-black/60 text-white rounded-md backdrop-blur-sm">
-                  {item.tag || 'Sin etiqueta'}
-                </span>
                 <span className={`text-xs font-semibold px-2 py-1 text-white rounded-md backdrop-blur-sm ${
                   item.category === 'history' ? 'bg-amber-500/80' : 
                   item.category === 'partners' ? 'bg-purple-500/80' : 'bg-blue-500/80'
