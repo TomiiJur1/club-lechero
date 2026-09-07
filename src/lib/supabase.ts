@@ -9,7 +9,6 @@ export const supabase = createClient(supabaseUrl, supabaseKey);
 export interface GalleryItem {
   id: number;
   image_url: string;
-  tag: string;
   title: string;
   description: string;
   created_at: string;
