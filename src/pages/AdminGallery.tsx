@@ -11,7 +11,7 @@ const AdminGallery = () => {
   
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [itemToEdit, setItemToEdit] = useState<GalleryItem | null>(null);
-  const [modalCategory, setModalCategory] = useState<'daily' | 'history'>('daily');
+  const [modalCategory, setModalCategory] = useState<'daily' | 'history' | 'partners'>('daily');
 
   useEffect(() => {
     const isAuth = localStorage.getItem('admin_auth');
@@ -66,7 +66,7 @@ const AdminGallery = () => {
     }
   };
 
-  const openNewModal = (category: 'daily' | 'history') => {
+  const openNewModal = (category: 'daily' | 'history' | 'partners') => {
     setItemToEdit(null);
     setModalCategory(category);
     setIsModalOpen(true);
@@ -80,8 +80,9 @@ const AdminGallery = () => {
 
   const dailyItems = items.filter(i => !i.category || i.category === 'daily');
   const historyItems = items.filter(i => i.category === 'history');
+  const partnersItems = items.filter(i => i.category === 'partners');
 
-  const renderGrid = (galleryItems: GalleryItem[], categoryName: string, categoryValue: 'daily' | 'history') => {
+  const renderGrid = (galleryItems: GalleryItem[], categoryName: string, categoryValue: 'daily' | 'history' | 'partners') => {
     if (galleryItems.length === 0) {
       return (
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-12 text-center flex flex-col items-center mb-12">
@@ -126,8 +127,12 @@ const AdminGallery = () => {
                 <span className="text-xs font-semibold px-2 py-1 bg-black/60 text-white rounded-md backdrop-blur-sm">
                   {item.tag || 'Sin etiqueta'}
                 </span>
-                <span className={`text-xs font-semibold px-2 py-1 text-white rounded-md backdrop-blur-sm ${item.category === 'history' ? 'bg-amber-500/80' : 'bg-blue-500/80'}`}>
-                  {item.category === 'history' ? 'Últimos 10 años' : 'Diaria'}
+                <span className={`text-xs font-semibold px-2 py-1 text-white rounded-md backdrop-blur-sm ${
+                  item.category === 'history' ? 'bg-amber-500/80' : 
+                  item.category === 'partners' ? 'bg-purple-500/80' : 'bg-blue-500/80'
+                }`}>
+                  {item.category === 'history' ? 'Últimos 10 años' : 
+                   item.category === 'partners' ? 'Socios y Colab.' : 'Diaria'}
                 </span>
               </span>
             </div>
@@ -192,6 +197,21 @@ const AdminGallery = () => {
               </button>
             </div>
             {renderGrid(historyItems, "Últimos 10 Años", 'history')}
+
+            <div className="h-px bg-gray-200 w-full my-10"></div>
+
+            {/* Socios y Colaboradores */}
+            <div className="mb-6 flex justify-between items-center">
+              <h2 className="text-2xl font-bold text-gray-900">Socios y Colaboradores</h2>
+              <button 
+                onClick={() => openNewModal('partners')}
+                className="px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors font-medium flex items-center gap-2 shadow-sm"
+              >
+                <Plus className="w-5 h-5" />
+                Agregar Foto a Socios
+              </button>
+            </div>
+            {renderGrid(partnersItems, "Socios y Colaboradores", 'partners')}
           </>
         )}
       </div>

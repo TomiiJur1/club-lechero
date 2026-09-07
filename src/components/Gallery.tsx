@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase';
 const Gallery = () => {
   const [dailyItems, setDailyItems] = useState<any[]>([]);
   const [historyItems, setHistoryItems] = useState<any[]>([]);
+  const [partnersItems, setPartnersItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Lightbox state
@@ -23,9 +24,11 @@ const Gallery = () => {
         // Separa por categoría (si no tiene category, se asume daily por default)
         const daily = data.filter(item => !item.category || item.category === 'daily');
         const history = data.filter(item => item.category === 'history');
+        const partners = data.filter(item => item.category === 'partners');
 
         setDailyItems(daily);
         setHistoryItems(history);
+        setPartnersItems(partners);
       }
       setLoading(false);
     };
@@ -73,87 +76,143 @@ const Gallery = () => {
             <Loader2 className="w-12 h-12 animate-spin text-primary" />
           </div>
         ) : (
-          <div className="space-y-24">
+          <>
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 max-w-7xl mx-auto">
+            {/* Columna Izquierda: Actividades */}
+            <div className="space-y-16">
+              <div className="border-b border-gray-200 pb-4">
+                <h3 className="text-2xl md:text-3xl font-bold text-gray-900">Actividades</h3>
+                <p className="text-gray-600 mt-2">Nuestras acciones y recorrido</p>
+              </div>
 
-            {/* Actividades Diarias */}
-            <div>
-              {dailyItems.length === 0 ? (
-                <div className="text-center py-10">
-                  <p className="text-gray-500 text-lg">No hay fotos de actividades diarias por el momento.</p>
-                </div>
-              ) : (
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-                  {dailyItems.map((item, index) => (
-                    <div
-                      key={item.id || index}
-                      onClick={() => openLightbox(dailyItems, index)}
-                      className="group bg-gray-50 rounded-3xl overflow-hidden border border-gray-100/80 hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer"
-                    >
-                      <div className="relative overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3]">
-                        <img
-                          src={item.image_url}
-                          alt={item.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        />
-                        <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1 bg-white/95 text-gray-800 rounded-full shadow-sm">
-                          {item.tag}
-                        </span>
+              {/* Actividades Diarias */}
+              <div>
+                {dailyItems.length === 0 ? (
+                  <div className="text-center py-10 bg-gray-50 rounded-3xl border border-gray-100">
+                    <p className="text-gray-500 text-lg">No hay fotos de actividades diarias por el momento.</p>
+                  </div>
+                ) : (
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    {dailyItems.map((item, index) => (
+                      <div
+                        key={item.id || index}
+                        onClick={() => openLightbox(dailyItems, index)}
+                        className="group bg-gray-50 rounded-3xl overflow-hidden border border-gray-100/80 hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                      >
+                        <div className="relative overflow-hidden aspect-[4/3]">
+                          <img
+                            src={item.image_url}
+                            alt={item.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          />
+                          <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1 bg-white/95 text-gray-800 rounded-full shadow-sm">
+                            {item.tag}
+                          </span>
+                        </div>
+                        <div className="p-5">
+                          <h3 className="text-base font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors line-clamp-1">
+                            {item.title}
+                          </h3>
+                          <p className="text-gray-500 text-sm leading-relaxed line-clamp-2">
+                            {item.description}
+                          </p>
+                        </div>
                       </div>
-                      <div className="p-6">
-                        <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors line-clamp-1">
-                          {item.title}
-                        </h3>
-                        <p className="text-gray-500 text-sm leading-relaxed line-clamp-3">
-                          {item.description}
-                        </p>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+            </div>
+
+            {/* Columna Derecha: Socios y Colaboradores */}
+            <div className="space-y-16">
+              <div className="border-b border-gray-200 pb-4">
+                <h3 className="text-2xl md:text-3xl font-bold text-gray-900">Socios y Colaboradores</h3>
+                <p className="text-gray-600 mt-2">Quienes hacen posible nuestra labor</p>
+              </div>
+
+              <div>
+                {partnersItems.length === 0 ? (
+                  <div className="text-center py-10 bg-gray-50 rounded-3xl border border-gray-100">
+                    <p className="text-gray-500 text-lg">Aún no hay fotos de socios y colaboradores.</p>
+                  </div>
+                ) : (
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    {partnersItems.map((item, index) => (
+                      <div
+                        key={item.id || index}
+                        onClick={() => openLightbox(partnersItems, index)}
+                        className="group bg-white rounded-3xl overflow-hidden border border-gray-100/80 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                      >
+                        <div className="relative overflow-hidden aspect-[4/3]">
+                          <img
+                            src={item.image_url}
+                            alt={item.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          />
+                          {item.tag && (
+                            <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1 bg-white/95 text-purple-800 rounded-full shadow-sm">
+                              {item.tag}
+                            </span>
+                          )}
+                        </div>
+                        <div className="p-5">
+                          <h3 className="text-base font-bold text-gray-900 mb-1 group-hover:text-purple-600 transition-colors line-clamp-1">
+                            {item.title}
+                          </h3>
+                          <p className="text-gray-500 text-sm leading-relaxed line-clamp-2">
+                            {item.description}
+                          </p>
+                        </div>
                       </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Últimos 10 Años (Caja Histórica) - Centrada abajo */}
+          {historyItems.length > 0 && (
+            <div className="max-w-4xl mx-auto border-t border-gray-100 pt-10 mt-10">
+              <div className="text-center mb-8">
+                <h4 className="text-3xl font-bold text-gray-900 mb-3">Últimos 10 años</h4>
+                <p className="text-gray-600">Un recorrido por nuestra historia y las actividades que marcaron la diferencia.</p>
+              </div>
+
+              <div
+                onClick={() => openLightbox(historyItems, 0)}
+                className="group relative bg-gray-900 rounded-3xl overflow-hidden cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-500 aspect-video md:aspect-[21/9]"
+              >
+                {/* Collage Background */}
+                <div className="absolute inset-0 grid grid-cols-3 opacity-60 group-hover:opacity-40 transition-opacity duration-500 group-hover:scale-105 transform">
+                  {historyItems.slice(0, 3).map((item, idx) => (
+                    <div key={idx} className="h-full w-full">
+                      <img src={item.image_url} alt="" className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                  {/* Fill if less than 3 */}
+                  {historyItems.length < 3 && Array.from({ length: 3 - historyItems.length }).map((_, idx) => (
+                    <div key={`fill-${idx}`} className="h-full w-full">
+                      <img src={historyItems[0].image_url} alt="" className="w-full h-full object-cover" />
                     </div>
                   ))}
                 </div>
-              )}
-            </div>
 
-            {/* Últimos 10 Años (Caja Grande) */}
-            {historyItems.length > 0 && (
-              <div className="max-w-4xl mx-auto border-t border-gray-100 pt-16">
-                <div className="text-center mb-10">
-                  <h2 className="text-3xl font-bold text-gray-900 mb-3">Últimos 10 años</h2>
-                  <p className="text-gray-600">Un recorrido por nuestra historia y las actividades que marcaron la diferencia.</p>
-                </div>
-
-                <div
-                  onClick={() => openLightbox(historyItems, 0)}
-                  className="group relative bg-gray-900 rounded-3xl overflow-hidden cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-500 aspect-video md:aspect-[21/9]"
-                >
-                  {/* Collage Background (using up to 3 images) */}
-                  <div className="absolute inset-0 grid grid-cols-3 opacity-60 group-hover:opacity-40 transition-opacity duration-500 group-hover:scale-105 transform">
-                    {historyItems.slice(0, 3).map((item, idx) => (
-                      <div key={idx} className="h-full w-full">
-                        <img src={item.image_url} alt="" className="w-full h-full object-cover" />
-                      </div>
-                    ))}
-                    {/* If less than 3, fill with the first one */}
-                    {historyItems.length < 3 && Array.from({ length: 3 - historyItems.length }).map((_, idx) => (
-                      <div key={`fill-${idx}`} className="h-full w-full">
-                        <img src={historyItems[0].image_url} alt="" className="w-full h-full object-cover" />
-                      </div>
-                    ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col items-center justify-end p-8 md:p-12 text-center">
+                  <div className="bg-primary/90 backdrop-blur-sm text-white p-4 rounded-full mb-4 transform group-hover:scale-110 transition-transform duration-300">
+                    <Images className="w-8 h-8" />
                   </div>
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col items-center justify-end p-8 md:p-12 text-center">
-                    <div className="bg-primary/90 backdrop-blur-sm text-white p-4 rounded-full mb-4 transform group-hover:scale-110 transition-transform duration-300">
-                      <Images className="w-8 h-8" />
-                    </div>
-                    <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">Álbum Histórico</h3>
-                    <p className="text-white/80 font-medium text-lg">
-                      Ver colección completa ({historyItems.length} {historyItems.length === 1 ? 'foto' : 'fotos'})
-                    </p>
-                  </div>
+                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">Álbum Histórico</h3>
+                  <p className="text-white/80 font-medium text-lg">
+                    Ver colección completa ({historyItems.length} {historyItems.length === 1 ? 'foto' : 'fotos'})
+                  </p>
                 </div>
               </div>
-            )}
-
-          </div>
+            </div>
+          )}
+          </>
         )}
 
       </div>
