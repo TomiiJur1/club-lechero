@@ -77,10 +77,10 @@ const Gallery = () => {
           </div>
         ) : (
           <>
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 max-w-7xl mx-auto">
+            <div className="flex flex-col lg:flex-row gap-12 lg:gap-0 max-w-7xl mx-auto">
             {/* Columna Izquierda: Actividades */}
-            <div className="space-y-16">
-              <div className="border-b border-gray-200 pb-4">
+            <div className="flex-1 lg:pr-12 space-y-10">
+              <div className="border-b border-gray-200 pb-4 text-center">
                 <h3 className="text-2xl md:text-3xl font-bold text-gray-900">Actividades</h3>
                 <p className="text-gray-600 mt-2">Nuestras acciones y recorrido</p>
               </div>
@@ -92,7 +92,7 @@ const Gallery = () => {
                     <p className="text-gray-500 text-lg">No hay fotos de actividades diarias por el momento.</p>
                   </div>
                 ) : (
-                  <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="grid sm:grid-cols-2 gap-6 max-h-[580px] overflow-y-auto pr-2" style={{ scrollbarWidth: 'thin' }}>
                     {dailyItems.map((item, index) => (
                       <div
                         key={item.id || index}
@@ -122,9 +122,12 @@ const Gallery = () => {
 
             </div>
 
+            {/* Separador Vertical (solo visible en pantallas grandes) */}
+            <div className="hidden lg:block w-px bg-gray-200 shrink-0"></div>
+
             {/* Columna Derecha: Socios y Colaboradores */}
-            <div className="space-y-16">
-              <div className="border-b border-gray-200 pb-4">
+            <div className="flex-1 lg:pl-12 space-y-10">
+              <div className="border-b border-gray-200 pb-4 text-center">
                 <h3 className="text-2xl md:text-3xl font-bold text-gray-900">Socios y Colaboradores</h3>
                 <p className="text-gray-600 mt-2">Quienes hacen posible nuestra labor</p>
               </div>
@@ -135,7 +138,7 @@ const Gallery = () => {
                     <p className="text-gray-500 text-lg">Aún no hay fotos de socios y colaboradores.</p>
                   </div>
                 ) : (
-                  <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="grid sm:grid-cols-2 gap-6 max-h-[580px] overflow-y-auto pr-2" style={{ scrollbarWidth: 'thin' }}>
                     {partnersItems.map((item, index) => (
                       <div
                         key={item.id || index}
