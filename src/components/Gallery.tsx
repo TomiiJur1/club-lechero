@@ -18,18 +18,18 @@ const Gallery = () => {
         .from('gallery')
         .select('*')
         .order('created_at', { ascending: false });
-        
+
       if (!error && data) {
         // Separa por categoría (si no tiene category, se asume daily por default)
         const daily = data.filter(item => !item.category || item.category === 'daily');
         const history = data.filter(item => item.category === 'history');
-        
+
         setDailyItems(daily);
         setHistoryItems(history);
       }
       setLoading(false);
     };
-    
+
     fetchItems();
   }, []);
 
@@ -56,9 +56,9 @@ const Gallery = () => {
   };
 
   return (
-    <section id="galeria" className="py-24 bg-white relative">
+    <section id="galeria" className="pt-5 pb-12 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-sm font-semibold text-primary uppercase tracking-wider block mb-3">Galería de Fotos</span>
@@ -74,7 +74,7 @@ const Gallery = () => {
           </div>
         ) : (
           <div className="space-y-24">
-            
+
             {/* Actividades Diarias */}
             <div>
               {dailyItems.length === 0 ? (
@@ -84,15 +84,15 @@ const Gallery = () => {
               ) : (
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
                   {dailyItems.map((item, index) => (
-                    <div 
-                      key={item.id || index} 
+                    <div
+                      key={item.id || index}
                       onClick={() => openLightbox(dailyItems, index)}
                       className="group bg-gray-50 rounded-3xl overflow-hidden border border-gray-100/80 hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer"
                     >
                       <div className="relative overflow-hidden aspect-[4/3] sm:aspect-square lg:aspect-[4/3]">
-                        <img 
-                          src={item.image_url} 
-                          alt={item.title} 
+                        <img
+                          src={item.image_url}
+                          alt={item.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                         <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1 bg-white/95 text-gray-800 rounded-full shadow-sm">
@@ -121,7 +121,7 @@ const Gallery = () => {
                   <p className="text-gray-600">Un recorrido por nuestra historia y las actividades que marcaron la diferencia.</p>
                 </div>
 
-                <div 
+                <div
                   onClick={() => openLightbox(historyItems, 0)}
                   className="group relative bg-gray-900 rounded-3xl overflow-hidden cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-500 aspect-video md:aspect-[21/9]"
                 >
@@ -160,12 +160,12 @@ const Gallery = () => {
 
       {/* Lightbox Modal */}
       {activeIndex !== null && lightboxItems.length > 0 && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4 backdrop-blur-md animate-fade-in"
           onClick={() => setActiveIndex(null)}
         >
           {/* Close button */}
-          <button 
+          <button
             onClick={() => setActiveIndex(null)}
             className="absolute top-6 right-6 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all duration-200 cursor-pointer"
             aria-label="Cerrar"
@@ -174,7 +174,7 @@ const Gallery = () => {
           </button>
 
           {/* Navigation - Prev */}
-          <button 
+          <button
             onClick={(e) => {
               e.stopPropagation();
               setActiveIndex((prev) => (prev !== null ? (prev - 1 + lightboxItems.length) % lightboxItems.length : null));
@@ -186,13 +186,13 @@ const Gallery = () => {
           </button>
 
           {/* Center Content */}
-          <div 
+          <div
             className="max-w-5xl max-h-[90vh] flex flex-col items-center justify-center w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <img 
-              src={lightboxItems[activeIndex].image_url} 
-              alt={lightboxItems[activeIndex].title} 
+            <img
+              src={lightboxItems[activeIndex].image_url}
+              alt={lightboxItems[activeIndex].title}
               className="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl animate-scale-in"
             />
             <div className="mt-6 text-center text-white max-w-2xl px-4">
@@ -210,7 +210,7 @@ const Gallery = () => {
           </div>
 
           {/* Navigation - Next */}
-          <button 
+          <button
             onClick={(e) => {
               e.stopPropagation();
               setActiveIndex((prev) => (prev !== null ? (prev + 1) % lightboxItems.length : null));

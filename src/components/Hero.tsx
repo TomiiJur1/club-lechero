@@ -56,6 +56,12 @@ const Hero = () => {
               Nuestras Actividades
             </a>
           </div>
+          
+          <div className="mt-12 text-gray-600 text-sm md:text-base font-medium max-w-3xl mx-auto px-4 py-4 bg-white/60 backdrop-blur-sm rounded-2xl border border-gray-100 shadow-sm">
+            <p>
+              Respaldados por <span className="text-primary font-bold">11 años de trayectoria</span>, transformamos la generosidad de nuestros vecinos en ayuda directa. Continuamos nuestra labor ininterrumpida gracias a la confianza depositada en nuestra gestión.
+            </p>
+          </div>
         </div>
       </div>
     </section>

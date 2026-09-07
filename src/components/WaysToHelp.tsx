@@ -2,7 +2,7 @@ import { Heart, Users, Gift } from 'lucide-react';
 
 const WaysToHelp = () => {
   return (
-    <section id="ayudar" className="pt-24 pb-12 bg-gray-50/50 relative">
+    <section id="ayudar" className="pt-12 pb-12 bg-gray-50/50 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

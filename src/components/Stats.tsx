@@ -44,7 +44,7 @@ const AnimatedNumber = ({ value }: AnimatedNumberProps) => {
     const step = (timestamp: number) => {
       if (!startTimestamp) startTimestamp = timestamp;
       const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      
+
       const easedProgress = progress * (2 - progress);
       const current = Math.floor(easedProgress * targetNumber);
 
@@ -73,7 +73,7 @@ const Stats = () => {
     {
       icon: <Milk className="w-8 h-8 group-hover:text-white transition-colors duration-300" />,
       value: '15.200+',
-      label: 'Litros de Leche Larga Vida',
+      label: 'Litros de Leche',
       description: 'Reunidos y distribuidos en San Rafael.',
     },
     {
@@ -105,8 +105,8 @@ const Stats = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className="bg-white p-8 rounded-3xl border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_30px_-6px_rgba(59,130,246,0.12)] transition-all duration-300 transform hover:-translate-y-1 text-center flex flex-col items-center group"
             >
               <div className="w-16 h-16 rounded-2xl bg-primary-light/10 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 transform group-hover:rotate-3">

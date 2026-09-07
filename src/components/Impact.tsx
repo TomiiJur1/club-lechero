@@ -28,7 +28,7 @@ const Impact = () => {
   const secondaryActivities = activities.slice(1);
 
   return (
-    <section id="impacto" className="pt-12 pb-24 bg-white relative">
+    <section id="impacto" className="pt-12 pb-8 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nuestras Actividades</h2>
@@ -41,14 +41,14 @@ const Impact = () => {
         <div className="max-w-2xl mx-auto mb-16">
           <div className="flex flex-col rounded-3xl bg-white border-2 border-primary/20 overflow-hidden shadow-[0_10px_30px_-10px_rgba(59,130,246,0.15)] hover:shadow-[0_15px_40px_-10px_rgba(59,130,246,0.25)] transition-all duration-300 transform hover:-translate-y-1 group">
             <div className="relative h-72 md:h-96 overflow-hidden">
-              <img 
-                src={mainActivity.image} 
+              <img
+                src={mainActivity.image}
                 alt={mainActivity.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-80"></div>
             </div>
-            
+
             <div className="p-8 md:p-10 flex flex-col items-center text-center">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold bg-primary/10 text-primary mb-4 border border-primary/20">
                 <Milk className="w-4 h-4" />
@@ -74,13 +74,13 @@ const Impact = () => {
         {/* Actividades Secundarias: Más Chicas */}
         <div className="grid md:grid-cols-3 gap-8">
           {secondaryActivities.map((activity, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className="flex flex-col rounded-2xl bg-white border border-gray-100 overflow-hidden shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_25px_-5px_rgba(0,0,0,0.08)] transition-all duration-300 transform hover:-translate-y-1 group"
             >
               <div className="relative h-48 overflow-hidden">
-                <img 
-                  src={activity.image} 
+                <img
+                  src={activity.image}
                   alt={activity.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
