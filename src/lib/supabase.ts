@@ -13,5 +13,5 @@ export interface GalleryItem {
   title: string;
   description: string;
   created_at: string;
-  category?: 'daily' | 'history';
+  category?: 'daily' | 'history' | 'partners';
 }
