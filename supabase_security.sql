@@ -80,7 +80,7 @@ CREATE POLICY "gallery_admin_insert"
   FOR INSERT
   TO authenticated
   WITH CHECK (
-    (SELECT (auth.jwt() -> 'app_metadata' ->> 'role')) = 'admin'
+    ((SELECT auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 CREATE POLICY "gallery_admin_update"
@@ -88,10 +88,10 @@ CREATE POLICY "gallery_admin_update"
   FOR UPDATE
   TO authenticated
   USING (
-    (SELECT (auth.jwt() -> 'app_metadata' ->> 'role')) = 'admin'
+    ((SELECT auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   )
   WITH CHECK (
-    (SELECT (auth.jwt() -> 'app_metadata' ->> 'role')) = 'admin'
+    ((SELECT auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 CREATE POLICY "gallery_admin_delete"
@@ -99,7 +99,7 @@ CREATE POLICY "gallery_admin_delete"
   FOR DELETE
   TO authenticated
   USING (
-    (SELECT (auth.jwt() -> 'app_metadata' ->> 'role')) = 'admin'
+    ((SELECT auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 -- 5. Endurecer el bucket de Storage 'gallery-images'
@@ -144,7 +144,7 @@ CREATE POLICY "gallery_images_admin_insert"
   TO authenticated
   WITH CHECK (
     bucket_id = 'gallery-images'
-    AND (SELECT (auth.jwt() -> 'app_metadata' ->> 'role')) = 'admin'
+    AND ((SELECT auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 CREATE POLICY "gallery_images_admin_update"
@@ -153,11 +153,11 @@ CREATE POLICY "gallery_images_admin_update"
   TO authenticated
   USING (
     bucket_id = 'gallery-images'
-    AND (SELECT (auth.jwt() -> 'app_metadata' ->> 'role')) = 'admin'
+    AND ((SELECT auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   )
   WITH CHECK (
     bucket_id = 'gallery-images'
-    AND (SELECT (auth.jwt() -> 'app_metadata' ->> 'role')) = 'admin'
+    AND ((SELECT auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 CREATE POLICY "gallery_images_admin_delete"
@@ -166,7 +166,7 @@ CREATE POLICY "gallery_images_admin_delete"
   TO authenticated
   USING (
     bucket_id = 'gallery-images'
-    AND (SELECT (auth.jwt() -> 'app_metadata' ->> 'role')) = 'admin'
+    AND ((SELECT auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin'
   );
 
 -- ============================================================================
