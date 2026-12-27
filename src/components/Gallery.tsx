@@ -1,19 +1,25 @@
 import { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, Loader2, Images } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { supabase, isSupabaseConfigured, type GalleryItem } from '../lib/supabase';
+import { isSafeImageUrl } from '../utils/security';
 
 const Gallery = () => {
-  const [dailyItems, setDailyItems] = useState<any[]>([]);
-  const [historyItems, setHistoryItems] = useState<any[]>([]);
-  const [partnersItems, setPartnersItems] = useState<any[]>([]);
+  const [dailyItems, setDailyItems] = useState<GalleryItem[]>([]);
+  const [historyItems, setHistoryItems] = useState<GalleryItem[]>([]);
+  const [partnersItems, setPartnersItems] = useState<GalleryItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Lightbox state
-  const [lightboxItems, setLightboxItems] = useState<any[]>([]);
+  const [lightboxItems, setLightboxItems] = useState<GalleryItem[]>([]);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const fetchItems = async () => {
+      if (!isSupabaseConfigured) {
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
       const { data, error } = await supabase
         .from('gallery')
@@ -21,10 +27,11 @@ const Gallery = () => {
         .order('created_at', { ascending: false });
 
       if (!error && data) {
+        const safeItems = (data as GalleryItem[]).filter((item) => isSafeImageUrl(item.image_url));
         // Separa por categoría (si no tiene category, se asume daily por default)
-        const daily = data.filter(item => !item.category || item.category === 'daily');
-        const history = data.filter(item => item.category === 'history');
-        const partners = data.filter(item => item.category === 'partners');
+        const daily = safeItems.filter(item => !item.category || item.category === 'daily');
+        const history = safeItems.filter(item => item.category === 'history');
+        const partners = safeItems.filter(item => item.category === 'partners');
 
         setDailyItems(daily);
         setHistoryItems(history);
@@ -53,7 +60,7 @@ const Gallery = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeIndex, lightboxItems.length]);
 
-  const openLightbox = (items: any[], index: number) => {
+  const openLightbox = (items: GalleryItem[], index: number) => {
     setLightboxItems(items);
     setActiveIndex(index);
   };

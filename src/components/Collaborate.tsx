@@ -1,47 +1,41 @@
 import { useState } from 'react';
-import { CreditCard, Building, HeartHandshake, X, AlertTriangle } from 'lucide-react';
+import { CreditCard, Building, HeartHandshake } from 'lucide-react';
 
-// Enlace de suscripción creado en el panel de Mercado Pago. Reemplazar con el enlace de producción real de la ONG.
-const MERCADO_PAGO_SUBSCRIBE_URL = "https://mpago.la/32Wc8cE";
+const MERCADO_PAGO_SUBSCRIBE_URL = 'https://mpago.la/32Wc8cE';
 
 const Collaborate = () => {
-  const [showMpAlert, setShowMpAlert] = useState(false);
   const [fullname, setFullname] = useState('');
   const [dni, setDni] = useState('');
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [confirmPayment, setConfirmPayment] = useState(false);
 
-  const handleMpClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (MERCADO_PAGO_SUBSCRIBE_URL.includes("your-plan-id")) {
-      e.preventDefault();
-      setShowMpAlert(true);
-    }
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!confirmPayment) {
-      alert("Por favor, confirma que ya realizaste la transferencia o suscripción antes de continuar.");
+      alert('Por favor, confirma que ya realizaste la transferencia o suscripción antes de continuar.');
       return;
     }
+
+    const cleanFullname = fullname.trim().slice(0, 120);
+    const cleanDni = dni.trim().slice(0, 20);
+    const cleanPhone = phone.trim().slice(0, 30);
+    const cleanAddress = address.trim().slice(0, 200);
 
     const message = `¡Hola! Quiero registrarme como Socio del Club Lechero. Ya realicé la transferencia/suscripción de $8.000 y adjunto aquí el comprobante.
 
 Mis datos son:
-- *Nombre y Apellido:* ${fullname}
-- *DNI:* ${dni}
-- *Teléfono:* ${phone}
-- *Domicilio:* ${address}`;
+- *Nombre y Apellido:* ${cleanFullname}
+- *DNI:* ${cleanDni}
+- *Teléfono:* ${cleanPhone}
+- *Domicilio:* ${cleanAddress}`;
 
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/5492604279601?text=${encodedMessage}`;
 
-    // Redirect to WhatsApp
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
-    // Reset form fields
     setFullname('');
     setDni('');
     setPhone('');
@@ -66,10 +60,12 @@ Mis datos son:
               <HeartHandshake className="w-6 h-6 mr-2 text-primary" />
               Opciones de colaboración
             </h3>
-            
+
             <div className="mb-6">
               <div className="py-4 px-6 rounded-2xl text-center border-2 border-primary bg-primary/5 text-primary">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-primary/70 mb-1">Cuota Mensual Única</span>
+                <span className="block text-xs font-semibold uppercase tracking-wider text-primary/70 mb-1">
+                  Cuota Mensual Única
+                </span>
                 <span className="text-3xl font-extrabold">$8.000</span>
                 <span className="text-sm font-medium text-primary/80"> / mes</span>
               </div>
@@ -83,9 +79,8 @@ Mis datos son:
               <p className="text-white/90 text-sm mb-4">
                 Podés adherir tu tarjeta de crédito o débito a través de Mercado Pago de forma 100% segura.
               </p>
-              <a 
+              <a
                 href={MERCADO_PAGO_SUBSCRIBE_URL}
-                onClick={handleMpClick}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full bg-white text-primary text-center font-bold py-3 px-4 rounded-xl hover:bg-gray-50 transition-all shadow-sm"
@@ -100,11 +95,21 @@ Mis datos son:
                 Transferencia Bancaria
               </h4>
               <div className="space-y-2 text-sm text-gray-700">
-                <p><span className="font-medium">Alias:</span> clublechero.as</p>
-                <p><span className="font-medium">Banco:</span> Banco de la Nación Argentina</p>
-                <p><span className="font-medium">Titular:</span> Club Lechero San Rafael - Asociación Civil</p>
-                <p><span className="font-medium">CUIT:</span> 30-71613910-3</p>
-                <p><span className="font-medium">CBU:</span> 0110485540048535150612</p>
+                <p>
+                  <span className="font-medium">Alias:</span> clublechero.as
+                </p>
+                <p>
+                  <span className="font-medium">Banco:</span> Banco de la Nación Argentina
+                </p>
+                <p>
+                  <span className="font-medium">Titular:</span> Club Lechero San Rafael - Asociación Civil
+                </p>
+                <p>
+                  <span className="font-medium">CUIT:</span> 30-71613910-3
+                </p>
+                <p>
+                  <span className="font-medium">CBU:</span> 0110485540048535150612
+                </p>
               </div>
             </div>
           </div>
@@ -114,10 +119,13 @@ Mis datos son:
             <h3 className="text-2xl font-bold text-gray-900 mb-6">Tus Datos</h3>
             <form className="space-y-5" onSubmit={handleSubmit}>
               <div>
-                <label htmlFor="fullname" className="block text-sm font-medium text-gray-700 mb-1">Nombre y Apellido</label>
+                <label htmlFor="fullname" className="block text-sm font-medium text-gray-700 mb-1">
+                  Nombre y Apellido
+                </label>
                 <input
                   type="text"
                   id="fullname"
+                  maxLength={120}
                   required
                   value={fullname}
                   onChange={(e) => setFullname(e.target.value)}
@@ -127,10 +135,13 @@ Mis datos son:
               </div>
 
               <div>
-                <label htmlFor="dni" className="block text-sm font-medium text-gray-700 mb-1">DNI</label>
+                <label htmlFor="dni" className="block text-sm font-medium text-gray-700 mb-1">
+                  DNI
+                </label>
                 <input
                   type="text"
                   id="dni"
+                  maxLength={20}
                   required
                   value={dni}
                   onChange={(e) => setDni(e.target.value)}
@@ -138,12 +149,15 @@ Mis datos son:
                   placeholder="Ej: 12.345.678"
                 />
               </div>
-              
+
               <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">Número de teléfono</label>
+                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+                  Número de teléfono
+                </label>
                 <input
                   type="tel"
                   id="phone"
+                  maxLength={30}
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
@@ -151,12 +165,15 @@ Mis datos son:
                   placeholder="Ej: 260 427-9601"
                 />
               </div>
-              
+
               <div>
-                <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-1">Domicilio</label>
+                <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-1">
+                  Domicilio
+                </label>
                 <input
                   type="text"
                   id="address"
+                  maxLength={200}
                   required
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
@@ -177,7 +194,10 @@ Mis datos son:
                   />
                 </div>
                 <div className="ml-3 text-sm">
-                  <label htmlFor="confirmPayment" className="font-semibold text-gray-700 leading-tight block cursor-pointer select-none">
+                  <label
+                    htmlFor="confirmPayment"
+                    className="font-semibold text-gray-700 leading-tight block cursor-pointer select-none"
+                  >
                     Confirmo que ya realicé la transferencia/suscripción de $8.000 y me comprometo a enviar el comprobante en el chat de WhatsApp que se abrirá a continuación.
                   </label>
                 </div>
@@ -193,38 +213,6 @@ Mis datos son:
           </div>
         </div>
       </div>
-
-      {showMpAlert && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl relative border border-gray-100 animate-in scale-in duration-200">
-            <button 
-              onClick={() => setShowMpAlert(false)}
-              className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 transition-colors focus:outline-none"
-            >
-              <X className="w-6 h-6" />
-            </button>
-            <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-500 mb-6">
-                <AlertTriangle className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Enlace en modo Demostración</h3>
-              <p className="text-gray-600 text-sm leading-relaxed mb-6 font-normal">
-                Para que las suscripciones funcionen, debés ingresar a tu panel de **Mercado Pago**, crear un plan de suscripción de **$8.000 mensual** y reemplazar el enlace placeholder en el archivo:
-                <br />
-                <code className="block mt-3 p-2 bg-gray-50 rounded-lg text-primary text-xs font-mono break-all select-all">
-                  src/components/Collaborate.tsx (línea 5)
-                </code>
-              </p>
-              <button 
-                onClick={() => setShowMpAlert(false)}
-                className="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-xl transition-colors shadow-md"
-              >
-                Entendido
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 };

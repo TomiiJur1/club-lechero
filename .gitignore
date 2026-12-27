@@ -7,6 +7,14 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Raw local photos (prevent accidental upload of unblurred images)
+Imagenes CL/
+
 node_modules
 dist
 dist-ssr

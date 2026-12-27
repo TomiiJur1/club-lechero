@@ -1,4 +1,6 @@
-import { Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
@@ -10,9 +12,17 @@ import Gallery from './components/Gallery';
 import VideoSection from './components/VideoSection';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
+import ProtectedRoute from './components/admin/ProtectedRoute';
 
-import Login from './pages/Login';
-import AdminGallery from './pages/AdminGallery';
+// Carga diferida de rutas administrativas para no incluirlas en el bundle inicial público
+const Login = lazy(() => import('./pages/Login'));
+const AdminGallery = lazy(() => import('./pages/AdminGallery'));
+
+const RouteLoader = () => (
+  <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+    <Loader2 className="w-10 h-10 animate-spin text-primary" />
+  </div>
+);
 
 const PublicHome = () => (
   <div className="min-h-screen bg-white selection:bg-primary/20 selection:text-primary-dark">
@@ -34,11 +44,21 @@ const PublicHome = () => (
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<PublicHome />} />
-      <Route path="/login-secreto" element={<Login />} />
-      <Route path="/panel-lechero-secreto" element={<AdminGallery />} />
-    </Routes>
+    <Suspense fallback={<RouteLoader />}>
+      <Routes>
+        <Route path="/" element={<PublicHome />} />
+        <Route path="/login-secreto" element={<Login />} />
+        <Route
+          path="/panel-lechero-secreto"
+          element={
+            <ProtectedRoute>
+              <AdminGallery />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   );
 }
 
